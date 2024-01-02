@@ -1,0 +1,12 @@
+# See /examples for more
+
+RubyVM::YJIT.enable
+
+use Whack::Stats
+
+# Just draws a white square on the screen
+run do |_env|
+  layer = [Whack::Objects::Rectangle.new(200, 200, 100, 100)]
+
+  [{}, [layer]]
+end
