@@ -68,8 +68,8 @@ module Whack
     end
 
     # Specifies middleware to use in a stack.
-    def use(middleware, *, &)
-      @use << proc { |app| middleware.new(app, *, &) }
+    def use(middleware, *args, &block) # rubocop:disable Naming/BlockForwarding,Style/ArgumentsForwarding
+      @use << proc { |app| middleware.new(app, *args, &block) } # rubocop:disable Naming/BlockForwarding,Style/ArgumentsForwarding
     end
 
     # Takes a block or argument that is an object that responds to #call and
