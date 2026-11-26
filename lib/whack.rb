@@ -11,5 +11,5 @@ require 'gosu'
 require_relative 'whack/constants'
 
 module Whack
-  Backend = Gosu
+  Backend = Whack::Backends::Gosu
 end

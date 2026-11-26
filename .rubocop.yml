@@ -21,5 +21,10 @@ Metrics/BlockLength:
 RSpec/NestedGroups:
   Max: 4
 
-Rspec/MultipleExpectations:
+RSpec/MultipleExpectations:
   Max: 3
+
+# Acceptance specs describe behavior across the engine, not one class
+RSpec/DescribeClass:
+  Exclude:
+    - spec/acceptance/**/*

@@ -5,7 +5,8 @@ require 'gosu'
 module Whack
   module Objects
     class Base
-      include Whack::Backend
+      # TODO: draw through the Whack::Backend contract instead of Gosu directly
+      include ::Gosu
 
       attr_accessor :x, :y, :w, :h, :color
 

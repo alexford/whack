@@ -41,10 +41,7 @@ module Whack
         def draw
           update_start = runner.mono_time
 
-          layers.each do |layer|
-            layer.draw
-            ::Gosu.flush
-          end
+          Whack::Renderer.draw(runner.layers)
 
           # TODO: rename to draw time
           runner.record_update_time(runner.mono_time - update_start)
@@ -65,10 +62,6 @@ module Whack
         private
 
         attr_reader :runner
-
-        def layers
-          Whack::Layer.from_layers(runner.layers)
-        end
       end
     end
   end

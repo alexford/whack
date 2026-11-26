@@ -38,9 +38,8 @@ module Whack
         [] # override in sub class
       end
 
-      def call_game!
-        game_call_start = mono_time
-        @clock = game_call_start - @start
+      def call_game!(clock: mono_time - @start)
+        @clock = clock
         @state, @layers = @game.call(env)
       end
 
