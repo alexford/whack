@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Heavily inspired by (copied from) Whack::Builder (https://github.com/Whack/Whack/blob/main/lib/Whack/builder.rb)
+# Heavily inspired by (copied from) Rack::Builder (https://github.com/rack/rack/blob/main/lib/rack/builder.rb)
 
 module Whack; end
 Whack::BUILDER_TOPLEVEL_BINDING = ->(builder) { builder.instance_eval { binding } }

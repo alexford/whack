@@ -86,6 +86,29 @@ describe Whack::Layer do
     end
   end
 
+  describe '.from_layers' do
+    subject(:result) { described_class.from_layers(layers) }
+
+    let(:overlay) { described_class.new([:overlay], order: Whack::LAYER_ORDER_SYSTEM_OVERLAY) }
+    let(:background) { described_class.new([:bg], order: Whack::LAYER_ORDER_SUB_BACKGROUND) }
+    let(:layers) { [[:a], overlay, [], [:b], background] }
+
+    it 'keeps explicit order on Whack::Layers instead of overwriting with the index' do
+      expect(overlay.order).to eq Whack::LAYER_ORDER_SYSTEM_OVERLAY
+      expect(result).to include(overlay)
+      expect(overlay.order).to eq Whack::LAYER_ORDER_SYSTEM_OVERLAY
+    end
+
+    it 'wraps plain arrays with their index as order, drops empty layers, and sorts by order' do
+      expect(result.map(&:objects)).to eq [[:bg], [:a], [:b], [:overlay]]
+      expect(result.map(&:order)).to eq [Whack::LAYER_ORDER_SUB_BACKGROUND, 0, 2, Whack::LAYER_ORDER_SYSTEM_OVERLAY]
+    end
+
+    it 'handles nil' do
+      expect(described_class.from_layers(nil)).to eq []
+    end
+  end
+
   describe '.from_layer' do
     subject(:new_layer) { described_class.from_layer(layer, order:) }
 

@@ -8,6 +8,13 @@ module Whack
       end
     end
 
+    def self.from_layers(layers)
+      (layers || [])
+        .reject(&:empty?)
+        .map.with_index { |layer, i| layer.is_a?(self) ? layer : new(layer, order: i) }
+        .sort_by(&:order)
+    end
+
     attr_accessor :order
     alias objects entries
 

@@ -67,12 +67,7 @@ module Whack
         attr_reader :runner
 
         def layers
-          (runner.layers || [])
-            .reject(&:empty?)
-            .map.with_index do |layer, i|
-              # Create Whack::Layers from any Arrays, set implicit order value
-              Whack::Layer.from_layer(layer, order: i)
-            end.sort_by(&:order)
+          Whack::Layer.from_layers(runner.layers)
         end
       end
     end

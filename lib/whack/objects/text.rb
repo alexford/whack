@@ -3,13 +3,12 @@
 module Whack
   module Objects
     class Text < Whack::Objects::Base
-      attr_accessor :text, :color
+      attr_accessor :text, :size
 
       # TODO: more style options, z, etc.
       def initialize(x, y, text, size = 20, color = Color::WHITE)
-        super(x, y)
+        super(x, y, nil, nil, color)
         @text = text
-        @color = color
         @size = size
       end
 
