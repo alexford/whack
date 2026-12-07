@@ -2,7 +2,7 @@
 
 module Whack
   class Server
-    def initialize(game, runner_klass = Whack::Runners::Gosu)
+    def initialize(game, runner_klass = Whack::Backend::Runner)
       @game = game
       @runner_klass = runner_klass
     end

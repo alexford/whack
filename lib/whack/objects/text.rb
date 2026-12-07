@@ -5,21 +5,15 @@ module Whack
     class Text < Whack::Objects::Base
       attr_accessor :text, :size
 
-      # TODO: more style options, z, etc.
-      def initialize(x, y, text, size = 20, color = Color::WHITE)
+      # TODO: more style options
+      def initialize(x, y, text, size = 20, color = Whack::Color::WHITE)
         super(x, y, nil, nil, color)
         @text = text
         @size = size
       end
 
-      def draw
-        font.draw_text(@text, @x, @y, 10, 1.0, 1.0)
-      end
-
-      private
-
-      def font
-        @font ||= Font.new(@size, {})
+      def draw(backend)
+        backend.draw_text(@text, @x, @y, size: @size, color: @color)
       end
     end
   end

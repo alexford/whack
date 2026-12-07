@@ -82,7 +82,18 @@ describe Whack::Layer do
 
     it 'calls #draw on each object' do
       layer.draw(backend: mock_backend)
-      expect(objects).to all have_received(:draw).once
+      expect(objects).to all have_received(:draw).with(mock_backend).once
+    end
+
+    it 'rescues and prints ordinary draw errors' do
+      allow(objects.first).to receive(:draw).and_raise('boom')
+      expect { layer.draw(backend: mock_backend) }.to output("boom\n").to_stdout
+    end
+
+    it 'raises a ContractError for objects with a zero-argument draw' do
+      legacy = Class.new { def draw; end }.new
+      expect { described_class.new([legacy]).draw(backend: mock_backend) }
+        .to raise_error(Whack::ContractError, /def draw\(backend\)/)
     end
   end
 

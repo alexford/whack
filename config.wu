@@ -7,11 +7,11 @@ use Whack::Stats
 # Just draws a couple squares on the screen
 run do |_env|
   layer = [
-    Whack::Objects::Rectangle.new(0, 0, 100, 100, Whack::Backend::Color::GREEN)
+    Whack::Objects::Rectangle.new(0, 0, 100, 100, Whack::Color::GREEN)
   ]
 
   top_layer = Whack::Layer.new(
-    [Whack::Objects::Rectangle.new(50, 50, 100, 100, Whack::Backend::Color::BLUE)],
+    [Whack::Objects::Rectangle.new(50, 50, 100, 100, Whack::Color::BLUE)],
     order: Whack::LAYER_ORDER_SYSTEM_OVERLAY + 10
   )
 

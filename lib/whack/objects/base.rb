@@ -1,16 +1,13 @@
 # frozen_string_literal: true
 
-require 'gosu'
-
 module Whack
   module Objects
+    # Drawables implement #draw(backend), drawing only through the backend contract
+    # (see Whack::Backend) so they work with any backend.
     class Base
-      # TODO: draw through the Whack::Backend contract instead of Gosu directly
-      include ::Gosu
-
       attr_accessor :x, :y, :w, :h, :color
 
-      def initialize(x, y, w, h, color = Color::WHITE)
+      def initialize(x, y, w, h, color = Whack::Color::WHITE)
         @x = x
         @y = y
         @w = w
@@ -38,9 +35,9 @@ module Whack
         [@w, @h]
       end
 
-      def draw
+      def draw(backend)
         # Should be overriden
-        draw_rect(@x, @y, @w, @h, @color)
+        backend.draw_rect(@x, @y, @w, @h, @color)
       end
     end
   end

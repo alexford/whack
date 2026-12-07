@@ -5,8 +5,9 @@ require 'fileutils'
 # Helpers for :visual specs, which render real frames offscreen and probe pixels.
 #
 # Assertions always run against an offscreen Whack::Frame. With WHACK_HEADED=1,
-# each render is also shown live in a PreviewWindow first (for watching only).
-#   WHACK_HEADED_SECONDS - how long each preview stays open (default 2)
+# each render is also shown live in a preview window first (for watching only;
+# currently only the Gosu backend has one).
+#   WHACK_HEADED_SECONDS - how long each preview stays open (default 0.5)
 #   Space/Esc/Enter skips to the next example, P pauses.
 module VisualHelpers
   FAILURE_DIR = File.expand_path('../../tmp/visual_failures', __dir__)
@@ -19,7 +20,11 @@ module VisualHelpers
     Float(ENV.fetch('WHACK_HEADED_SECONDS', '0.5'))
   end
 
-  # Normalize an expected color into [r, g, b, a]
+  def self.warn_no_preview(backend)
+    @warn_no_preview ||= warn("WHACK_HEADED: no preview window for #{backend}, skipping") || true
+  end
+
+  # Normalize an expected color (Array, Whack::Color, ...) into [r, g, b, a]
   def self.rgba(color)
     return color.to_a if color.is_a?(Array)
     return [color.red, color.green, color.blue, color.alpha] if color.respond_to?(:red)
@@ -29,7 +34,7 @@ module VisualHelpers
 
   # Render a list of layers (as a game would return them) to a Whack::Frame
   def render_layers(layers, width: 100, height: 100, backend: Whack::Backend)
-    preview(width, height) { layers } if VisualHelpers.headed?
+    preview(width, height, backend) { layers } if VisualHelpers.headed?
 
     backend.capture(width, height) { Whack::Renderer.draw(layers, backend:) }
   end
@@ -42,7 +47,7 @@ module VisualHelpers
 
     if VisualHelpers.headed?
       live = Whack::Runners::Headless.new(app, env, backend:)
-      preview(width, height) { |elapsed| live.step(clock: elapsed, keys: frame.fetch(:keys, [])).layers }
+      preview(width, height, backend) { |elapsed| live.step(clock: elapsed, keys: frame.fetch(:keys, [])).layers }
     end
 
     Whack::Runners::Headless.new(app, env, backend:).render_frame(**frame)
@@ -50,8 +55,10 @@ module VisualHelpers
 
   private
 
-  def preview(width, height, &)
-    PreviewWindow.show(
+  def preview(width, height, backend, &)
+    return VisualHelpers.warn_no_preview(backend) unless backend == Whack::Backends::Gosu
+
+    GosuPreviewWindow.show(
       width:, height:,
       caption: RSpec.current_example&.full_description || 'Whack visual spec',
       seconds: VisualHelpers.headed_seconds, &
@@ -59,7 +66,7 @@ module VisualHelpers
   end
 end
 
-# expect(frame).to have_color_at(x, y, Gosu::Color::RED)  # or [255, 0, 0, 255]
+# expect(frame).to have_color_at(x, y, Whack::Color::RED)  # or [255, 0, 0, 255]
 #
 # On failure, the frame is saved as a PNG under tmp/visual_failures/ and the
 # path is included in the message.

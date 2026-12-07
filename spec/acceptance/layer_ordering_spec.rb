@@ -3,9 +3,9 @@
 require 'spec_helper'
 
 describe 'Layer ordering and offsets' do
-  let(:red) { Whack::Backend::Color::RED }
-  let(:blue) { Whack::Backend::Color::BLUE }
-  let(:green) { Whack::Backend::Color::GREEN }
+  let(:red) { Whack::Color::RED }
+  let(:blue) { Whack::Color::BLUE }
+  let(:green) { Whack::Color::GREEN }
   let(:transparent) { [0, 0, 0, 0] }
 
   # Overlapping 40x40 squares: (10..50) and (30..70); overlap is (30..50)
@@ -62,7 +62,7 @@ describe 'Layer ordering and offsets' do
         run(lambda do |env|
           # moves right 100px per second of game clock
           x = 100 + (env[:clock] * 100).round
-          [{}, [[Whack::Objects::Rectangle.new(x, 150, 40, 40, Whack::Backend::Color::BLUE)]]]
+          [{}, [[Whack::Objects::Rectangle.new(x, 150, 40, 40, Whack::Color::BLUE)]]]
         end)
       end
     end

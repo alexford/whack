@@ -11,9 +11,9 @@ module Whack
         @last_y = @y
       end
 
-      def draw
+      def draw(backend)
         if @w > 2
-          draw_rect(@last_x, @last_y, @w, @h, Color::BLUE)
+          backend.draw_rect(@last_x, @last_y, @w, @h, Whack::Color::BLUE)
           @last_x = @x
           @last_y = @y
         end

@@ -35,12 +35,32 @@ module Whack
     def draw(backend: Whack::Backend)
       backend.translate(*offset) do
         objects.each do |object|
-          object.draw
-        rescue StandardError => e
-          # TODO: what to do when an object fails to draw?
-          puts e
+          draw_object(object, backend)
         end
       end
+    end
+
+    private
+
+    def draw_object(object, backend)
+      object.draw(backend)
+    rescue Whack::ContractError
+      raise
+    rescue ArgumentError => e
+      if zero_arity_draw?(object)
+        raise Whack::ContractError, "#{object.class}#draw must take a backend: def draw(backend)"
+      end
+
+      puts e
+    rescue StandardError => e
+      # TODO: what to do when an object fails to draw?
+      puts e
+    end
+
+    def zero_arity_draw?(object)
+      object.method(:draw).arity.zero?
+    rescue NameError
+      false
     end
   end
 end

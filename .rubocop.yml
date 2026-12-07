@@ -28,3 +28,7 @@ RSpec/MultipleExpectations:
 RSpec/DescribeClass:
   Exclude:
     - spec/acceptance/**/*
+
+# Key names like :numpad_1 and :gp_button_0 come from the backend
+Naming/VariableNumber:
+  CheckSymbols: false

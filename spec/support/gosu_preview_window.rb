@@ -2,9 +2,10 @@
 
 require 'gosu'
 
-# A real window for watching visual specs render live (WHACK_HEADED=1).
+# A real Gosu window for watching visual specs render live (WHACK_HEADED=1).
+# Test-only tooling, used when Whack::Backend is the Gosu backend.
 # +source+ is called every tick with elapsed seconds and returns layers to draw.
-class PreviewWindow < Gosu::Window
+class GosuPreviewWindow < Gosu::Window
   include Whack::Utils
 
   TARGET_SIZE = 400 # scale small frames up so they're visible
@@ -37,7 +38,7 @@ class PreviewWindow < Gosu::Window
   end
 
   def draw
-    Gosu.scale(@scale, @scale) { Whack::Renderer.draw(@layers) }
+    Gosu.scale(@scale, @scale) { Whack::Renderer.draw(@layers, backend: Whack::Backends::Gosu) }
   end
 
   def button_down(id)
